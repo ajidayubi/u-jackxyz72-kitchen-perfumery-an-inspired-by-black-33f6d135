@@ -31,7 +31,7 @@ ENTRY = (
     "orange blossom absolute 1.0 g; vanilla absolute 2.0 g; "
     "patchouli oil 1.0 g; cedarwood oil 1.0 g; "
     "perfumer's alcohol (96%) 41.0 g. Total 50.0 g.\n"
-    "1) In a clean glass bottle on a scale, add vanilla, patchouli, "
+    "1) In a clean amber glass bottle on a scale, add vanilla, patchouli, "
     "cedar, coffee, jasmine, orange blossom, pear, then pink pepper. "
     "2) Add alcohol, cap, swirl 1 minute until mixed. "
     "3) Macerate sealed 3 weeks cool/dark, swirling gently daily in "
@@ -58,6 +58,8 @@ def check(entry):
     assert abs(fragrance / total - 0.18) < 1e-9
     for name, grams in INGREDIENTS:
         assert f"{name} {grams:.1f} g" in entry, name
+        # Every amount is a whole number of 0.5 g kitchen-scale steps.
+        assert abs(grams * 2 - round(grams * 2)) < 1e-9, (name, grams)
     for step in ("Macerate", "cure", "Patch-test", "24 h"):
         assert step in entry, step
 
